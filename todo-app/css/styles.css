@@ -1,0 +1,263 @@
+/* === 배경 === */
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    min-height: 100vh;
+}
+
+/* === 글라스모피즘 카드 공통 === */
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.white-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* === 통계 텍스트 === */
+.glass-card .stat-label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* === 입력 필드 === */
+input[type="text"], input[type="date"], select {
+    border-color: rgba(102, 126, 234, 0.25);
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+input[type="text"]:focus, input[type="date"]:focus, select:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15) !important;
+    outline: none;
+}
+
+/* 추가 버튼 */
+#todoForm button[type="submit"] {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.45);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 700;
+}
+
+#todoForm button[type="submit"]:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 22px rgba(102, 126, 234, 0.6);
+}
+
+/* === 필터 버튼 === */
+.status-filter-btn, .category-filter-btn {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    padding: 6px 18px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.status-filter-btn:hover:not(.active), .category-filter-btn:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.35);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.status-filter-btn.active, .category-filter-btn.active {
+    background: white;
+    color: #667eea;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+    font-weight: 700;
+}
+
+/* === Todo 아이템 === */
+.todo-item {
+    background: white;
+    border-radius: 14px;
+    border-left: 4px solid #667eea;
+    box-shadow: 0 2px 12px rgba(102, 126, 234, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 14px 18px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.todo-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(102, 126, 234, 0.2), 0 4px 10px rgba(0, 0, 0, 0.06);
+    border-left-color: #764ba2;
+}
+
+.todo-item.completed {
+    border-left-color: #10b981;
+    background: linear-gradient(to right, rgba(16, 185, 129, 0.05), white 30%);
+    opacity: 0.8;
+}
+
+.todo-item.completed:hover {
+    border-left-color: #059669;
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.15), 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* === 체크 버튼 === */
+.check-btn {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.check-btn:hover {
+    transform: scale(1.15);
+}
+
+/* === 수정/삭제 버튼 === */
+.edit-btn {
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.edit-btn:hover {
+    background: #bfdbfe !important;
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: 0 3px 10px rgba(59, 130, 246, 0.25);
+}
+
+.delete-btn {
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.delete-btn:hover {
+    background: #fecaca !important;
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.25);
+}
+
+/* === 카테고리 칩 === */
+.category-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.cat-work     { background: #dbeafe; color: #1d4ed8; }
+.cat-personal { background: #fce7f3; color: #be185d; }
+.cat-study    { background: #d1fae5; color: #065f46; }
+.cat-other    { background: #f3f4f6; color: #4b5563; }
+
+/* === 우선순위 배지 === */
+.priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.priority-badge::before {
+    content: '●';
+    font-size: 0.55rem;
+}
+
+.pri-high   { background: #fee2e2; color: #dc2626; }
+.pri-medium { background: #fef9c3; color: #ca8a04; }
+.pri-low    { background: #dcfce7; color: #16a34a; }
+
+/* === D-day 배지 === */
+.dday-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.dday-safe   { background: #d1fae5; color: #065f46; }
+.dday-urgent { background: #fee2e2; color: #dc2626; }
+.dday-today  { background: #ffedd5; color: #c2410c; }
+.dday-over   { background: #f3f4f6; color: #9ca3af; text-decoration: line-through; }
+
+/* === 빈 상태 === */
+#emptyState p {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* === 수정 모달 === */
+#editModal {
+    animation: fadeIn 0.2s ease;
+}
+
+#editModal > div {
+    border-radius: 20px;
+    animation: scaleIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+}
+
+#cancelEdit {
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+#cancelEdit:hover {
+    background: #e5e7eb !important;
+    transform: translateY(-1px);
+}
+
+#editForm button[type="submit"] {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.35);
+}
+
+#editForm button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+}
+
+/* === 애니메이션 === */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.88); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* === 통계 숫자 === */
+#totalCount, #completedCount, #activeCount {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === 스크롤바 === */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.35); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.55); }
+
+/* === 모바일 === */
+@media (max-width: 640px) {
+    .todo-item { padding: 12px 14px; }
+    .status-filter-btn, .category-filter-btn { padding: 5px 12px; font-size: 0.8rem; }
+}
